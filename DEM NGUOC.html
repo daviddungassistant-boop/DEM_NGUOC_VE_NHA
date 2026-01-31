@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đồng hồ đếm ngược đến 16:30</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column; /* Thêm để xếp theo cột */
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        #countdown {
+            font-size: 80px;
+            font-weight: bold;
+            color: #333;
+        }
+        #message {
+            font-size: 48px;
+            font-weight: bold;
+            margin-top: 30px;
+            color: #e91e63; /* Màu hồng nhẹ để nổi bật và vui vẻ */
+        }
+    </style>
+</head>
+<body>
+    <div id="countdown">Đang tính...</div>
+    <div id="message">Là chúng ta được về nhà, keke ^!^</div>
+
+    <script>
+        // Tạo thời gian mục tiêu 16:30:00
+        function getTargetTime() {
+            const target = new Date();
+            target.setHours(16, 30, 0, 0); // 16:30:00 hôm nay
+            const now = new Date();
+            if (now > target) {
+                // Nếu đã qua 16:30 hôm nay thì chuyển sang ngày mai
+                target.setDate(target.getDate() + 1);
+            }
+            return target;
+        }
+
+        const targetTime = getTargetTime();
+
+        function updateCountdown() {
+            const now = new Date();
+            const difference = targetTime - now; // milliseconds
+
+            if (difference <= 0) {
+                document.getElementById('countdown').innerHTML = '00:00:00';
+                return;
+            }
+
+            const hours = Math.floor(difference / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            const display = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('countdown').innerHTML = display;
+        }
+
+        // Cập nhật ngay lập tức và sau đó mỗi giây
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
